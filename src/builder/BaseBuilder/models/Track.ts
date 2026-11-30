@@ -1,6 +1,6 @@
-import { Extensions, Track as TrackData } from '../../../types';
-import { Link } from './Link';
-import { Segment } from './Segment';
+import type { Extensions, Track as TrackData } from '../../../types';
+import type { Link } from './Link';
+import type { Segment } from './Segment';
 
 export class Track {
   private name?: string;

@@ -1,4 +1,5 @@
-import { Point, PointOptions } from '../../BaseBuilder/models/Point';
+import type { PointOptions } from '../../BaseBuilder/models/Point';
+import { Point } from '../../BaseBuilder/models/Point';
 
 export interface GarminPointOptions extends PointOptions {
   atemp?: number;

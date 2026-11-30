@@ -1,5 +1,5 @@
-import { Person as PersonData } from '../../../types';
-import { Link } from './Link';
+import type { Person as PersonData } from '../../../types';
+import type { Link } from './Link';
 
 export class Person {
   private name?: string;

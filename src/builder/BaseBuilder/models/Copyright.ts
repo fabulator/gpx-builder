@@ -1,4 +1,4 @@
-import { Copyright as CopyrightData } from '../../../types';
+import type { Copyright as CopyrightData } from '../../../types';
 
 export class Copyright {
   private author: string;

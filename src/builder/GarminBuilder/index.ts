@@ -1,3 +1,1 @@
-import { GarminBuilder } from './GarminBuilder';
-
-export { GarminBuilder };
+export { GarminBuilder } from './GarminBuilder';

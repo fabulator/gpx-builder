@@ -1,5 +1,5 @@
-import { Extensions, WayPoint } from '../../../types';
-import { Link } from './Link';
+import type { Extensions, WayPoint } from '../../../types';
+import type { Link } from './Link';
 
 export interface PointOptions {
   ageofdgpsdata?: number;
@@ -22,6 +22,28 @@ export interface PointOptions {
   type?: string;
   vdop?: number;
 }
+
+/**
+ * Keeps only entries whose value is a number.
+ */
+const pickNumbers = <K extends string>(
+  values: Record<K, number | undefined>,
+): Partial<Record<K, number>> =>
+  Object.fromEntries(
+    Object.entries(values).filter(([, value]) => typeof value === 'number'),
+  ) as Partial<Record<K, number>>;
+
+/**
+ * Keeps only entries whose value is a non-empty string.
+ */
+const pickStrings = <K extends string>(
+  values: Record<K, string | undefined>,
+): Partial<Record<K, string>> =>
+  Object.fromEntries(
+    Object.entries(values).filter(
+      ([, value]) => typeof value === 'string' && value !== '',
+    ),
+  ) as Partial<Record<K, string>>;
 
 export class Point {
   protected lat: number;
@@ -118,53 +140,34 @@ export class Point {
   }
 
   public toObject(): WayPoint {
-    const {
-      lat,
-      lon,
-      ele,
-      time,
-      magvar,
-      geoidheight,
-      name,
-      cmt,
-      desc,
-      src,
-      link,
-      sym,
-      type,
-      fix,
-      sat,
-      hdop,
-      vdop,
-      pdop,
-      ageofdgpsdata,
-      dgpsid,
-      extensions,
-    } = this;
+    const { lat, lon, time, link, extensions } = this;
 
+    // Key order matters – it is the order of elements in the GPX output.
     return {
       attributes: {
         lat,
         lon,
       },
-      ...(typeof ele === 'number' ? { ele } : {}),
+      ...pickNumbers({ ele: this.ele }),
       ...(time instanceof Date ? { time } : {}),
-      ...(typeof magvar === 'number' ? { magvar } : {}),
-      ...(typeof geoidheight === 'number' ? { geoidheight } : {}),
-      ...(name ? { name } : {}),
-      ...(cmt ? { cmt } : {}),
-      ...(desc ? { desc } : {}),
-      ...(src ? { src } : {}),
+      ...pickNumbers({ magvar: this.magvar, geoidheight: this.geoidheight }),
+      ...pickStrings({
+        name: this.name,
+        cmt: this.cmt,
+        desc: this.desc,
+        src: this.src,
+      }),
       ...(link ? { link: link.toObject() } : {}),
-      ...(sym ? { sym } : {}),
-      ...(type ? { type } : {}),
-      ...(typeof fix === 'number' ? { fix } : {}),
-      ...(typeof sat === 'number' ? { sat } : {}),
-      ...(typeof hdop === 'number' ? { hdop } : {}),
-      ...(typeof vdop === 'number' ? { vdop } : {}),
-      ...(typeof pdop === 'number' ? { pdop } : {}),
-      ...(typeof ageofdgpsdata === 'number' ? { ageofdgpsdata } : {}),
-      ...(typeof dgpsid === 'number' ? { dgpsid } : {}),
+      ...pickStrings({ sym: this.sym, type: this.type }),
+      ...pickNumbers({
+        fix: this.fix,
+        sat: this.sat,
+        hdop: this.hdop,
+        vdop: this.vdop,
+        pdop: this.pdop,
+        ageofdgpsdata: this.ageofdgpsdata,
+        dgpsid: this.dgpsid,
+      }),
       ...(extensions && Object.keys(extensions).length > 0
         ? { extensions }
         : {}),

@@ -1,3 +1,1 @@
-import { StravaBuilder } from './StravaBuilder';
-
-export { StravaBuilder };
+export { StravaBuilder } from './StravaBuilder';
