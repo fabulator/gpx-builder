@@ -1,5 +1,5 @@
-import { Extensions, Link, Route as RouteData } from '../../../types';
-import { Point } from './Point';
+import type { Extensions, Link, Route as RouteData } from '../../../types';
+import type { Point } from './Point';
 
 export class Route {
   private cmt?: string;

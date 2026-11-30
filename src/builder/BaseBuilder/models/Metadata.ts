@@ -1,8 +1,8 @@
-import { Extensions, Meta } from '../../../types';
-import { Bounds } from './Bounds';
-import { Copyright } from './Copyright';
-import { Link } from './Link';
-import { Person } from './Person';
+import type { Extensions, Meta } from '../../../types';
+import type { Bounds } from './Bounds';
+import type { Copyright } from './Copyright';
+import type { Link } from './Link';
+import type { Person } from './Person';
 
 export class Metadata {
   private name: string | null;
@@ -26,8 +26,7 @@ export class Metadata {
   /**
    * @see http://www.topografix.com/gpx/1/1/#type_metadataType
    */
-  // eslint-disable-next-line
-    public constructor({
+  public constructor({
     name,
     desc,
     author,
@@ -48,15 +47,15 @@ export class Metadata {
     name?: string;
     time?: Date;
   }) {
-    this.name = name || null;
-    this.desc = desc || null;
-    this.author = author || null;
-    this.copyright = copyright || null;
-    this.link = link || null;
-    this.time = time || null;
-    this.keywords = keywords || null;
-    this.bounds = bounds || null;
-    this.extensions = extensions || null;
+    this.name = name ?? null;
+    this.desc = desc ?? null;
+    this.author = author ?? null;
+    this.copyright = copyright ?? null;
+    this.link = link ?? null;
+    this.time = time ?? null;
+    this.keywords = keywords ?? null;
+    this.bounds = bounds ?? null;
+    this.extensions = extensions ?? null;
   }
 
   public toObject(): Meta {

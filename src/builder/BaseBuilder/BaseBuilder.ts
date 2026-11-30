@@ -1,13 +1,14 @@
-import { Extensions, GPXBuildData } from '../../types';
+import type { Extensions, GPXBuildData } from '../../types';
 import * as models from './models';
-import { Metadata, Point, Segment, Track, Route } from './models';
+import type { Metadata, Point, Route } from './models';
+import { Segment, Track } from './models';
 
 export class BaseBuilder {
+  public static MODELS = models;
+
   protected data: GPXBuildData;
 
   protected schemaLocation: string[];
-
-  public static MODELS = models;
 
   public constructor() {
     this.data = {};

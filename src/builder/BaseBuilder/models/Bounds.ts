@@ -1,4 +1,4 @@
-import { Bounds as BoundsData } from '../../../types';
+import type { Bounds as BoundsData } from '../../../types';
 
 export class Bounds {
   private minlat: number;

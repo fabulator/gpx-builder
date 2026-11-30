@@ -1,10 +1,12 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument,@typescript-eslint/no-unsafe-member-access,@typescript-eslint/no-unsafe-assignment,@typescript-eslint/no-unsafe-call,@typescript-eslint/no-explicit-any */
 import { create } from 'xmlbuilder2';
-import { XMLBuilder } from 'xmlbuilder2/lib/interfaces';
-import { GPXBuildData } from '../types';
-import { CreatorInterface } from './CreatorInterface';
+import type { XMLBuilder } from 'xmlbuilder2/lib/interfaces';
+import type { GPXBuildData } from '../types';
+import type { CreatorInterface } from './CreatorInterface';
 
 type Settings = Record<string, string | boolean>;
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
 
 export class XMLCreator implements CreatorInterface {
   private settings: Settings;
@@ -13,20 +15,17 @@ export class XMLCreator implements CreatorInterface {
     this.settings = settings;
   }
 
-  private processXmlItem(dir: XMLBuilder, key: string, value: any) {
-    if (key === 'attributes') {
-      Object.keys(value).forEach((attribute) => {
-        dir.att(attribute, value[attribute]);
+  private processXmlItem(dir: XMLBuilder, key: string, value: unknown) {
+    if (key === 'attributes' && isRecord(value)) {
+      Object.entries(value).forEach(([attribute, attributeValue]) => {
+        dir.att(attribute, String(attributeValue));
       });
       return;
     }
 
-    if (key === 'email') {
-      const email = value.split('@');
-      dir.ele(key, {
-        domain: email[1],
-        id: email[0],
-      });
+    if (key === 'email' && typeof value === 'string') {
+      const [id, domain] = value.split('@', 2);
+      dir.ele(key, { domain, id });
       return;
     }
 
@@ -35,9 +34,11 @@ export class XMLCreator implements CreatorInterface {
       return;
     }
 
-    if (Array.isArray(value) && typeof value[0] === 'object') {
-      value.forEach((item) => {
-        this.generateXmlData(dir.ele(key), item);
+    if (Array.isArray(value) && isRecord(value[0])) {
+      value.forEach((item: unknown) => {
+        if (isRecord(item)) {
+          this.generateXmlData(dir.ele(key), item);
+        }
       });
       return;
     }
@@ -47,28 +48,24 @@ export class XMLCreator implements CreatorInterface {
       return;
     }
 
-    if (typeof value === 'object') {
+    if (isRecord(value)) {
       this.generateXmlData(dir.ele(key), value);
       return;
     }
 
-    dir.ele(key).txt(value);
+    dir.ele(key).txt(String(value));
   }
 
-  private generateXmlData(dir: XMLBuilder, object: any) {
-    Object.keys(object)
-      .map((key) => {
-        return { key, value: object[key] };
-      })
-      .forEach(({ key, value }) => {
-        this.processXmlItem(dir, key, value);
-      });
+  private generateXmlData(dir: XMLBuilder, object: Record<string, unknown>) {
+    Object.entries(object).forEach(([key, value]) => {
+      this.processXmlItem(dir, key, value);
+    });
   }
 
   public toString(data: GPXBuildData): string {
     const root = create({ encoding: 'UTF-8' }, 'gpx');
 
-    this.generateXmlData(root.first(), data);
+    this.generateXmlData(root.first(), { ...data });
 
     return root.end({
       allowEmptyTags: true,

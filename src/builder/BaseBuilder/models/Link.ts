@@ -1,4 +1,4 @@
-import { Link as LinkData } from '../../../types';
+import type { Link as LinkData } from '../../../types';
 
 export class Link {
   private href: string;

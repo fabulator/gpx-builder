@@ -1,5 +1,5 @@
-import { Extensions, TrackSegment } from '../../../types';
-import { Point } from './Point';
+import type { Extensions, TrackSegment } from '../../../types';
+import type { Point } from './Point';
 
 export class Segment {
   private trkpt: Point[];

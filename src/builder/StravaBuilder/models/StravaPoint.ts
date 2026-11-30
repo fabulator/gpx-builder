@@ -1,8 +1,6 @@
-import { Extensions } from '../../../types';
-import {
-  GarminPoint,
-  GarminPointOptions,
-} from '../../GarminBuilder/models/GarminPoint';
+import type { Extensions } from '../../../types';
+import type { GarminPointOptions } from '../../GarminBuilder/models/GarminPoint';
+import { GarminPoint } from '../../GarminBuilder/models/GarminPoint';
 
 export interface StravaPointOptions extends GarminPointOptions {
   distance?: number;

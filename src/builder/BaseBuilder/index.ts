@@ -1,3 +1,1 @@
-import { BaseBuilder } from './BaseBuilder';
-
-export { BaseBuilder };
+export { BaseBuilder } from './BaseBuilder';

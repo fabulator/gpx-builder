@@ -1,6 +1,6 @@
 import { XMLCreator } from './creators';
-import { CreatorInterface } from './creators/CreatorInterface';
-import { GPXBuildData } from './types';
+import type { CreatorInterface } from './creators/CreatorInterface';
+import type { GPXBuildData } from './types';
 
 /**
  * Function that create XML string with GPX data.
@@ -10,7 +10,7 @@ import { GPXBuildData } from './types';
  * @returns XML string
  */
 function buildGPX(data: GPXBuildData, creator?: CreatorInterface): string {
-  const gpxCreator = creator || new XMLCreator();
+  const gpxCreator = creator ?? new XMLCreator();
   return gpxCreator.toString(data);
 }
 
